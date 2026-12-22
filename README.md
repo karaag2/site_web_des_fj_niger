@@ -1,78 +1,86 @@
-# Site Web Officiel des Fabricants de Joie (FJ Niger)
+# Les Fabricants de Joie du Niger
 
-> **Projet :** `site_web_des_fj_niger`  
-> **Production URL :** [https://fj-niger.vercel.app](https://fj-niger.vercel.app)  
-> Plateforme web immersive et moderne pour l'ONG **Les Fabricants de Joie du Niger (FJ Niger)** — Propulser la culture, l'autonomie, l'art et l'impact social au Niger depuis 1976.
+Site de l'ONG Les Fabricants de Joie du Niger : une page d'accueil narrative animée, un blog et un espace d'administration pour publier les articles.
 
-![Hero Showcase](portfolio-screenshots/01-home-hero.png)
+**En ligne :** https://fj-niger.vercel.app
 
----
+![Page d'accueil](portfolio-screenshots/01-home-hero.png)
 
-## 🌟 Aperçu & Points Clés
+| Blog | Article |
+|---|---|
+| ![Liste des articles](portfolio-screenshots/03-blog-overview.png) | ![Page d'un article](portfolio-screenshots/10-article-detail.png) |
 
-- **Design Immersif & Scrollytelling :** Expérience utilisateur fluide avec animations GSAP & Lenis Smooth Scroll, curseur interactif et mise en scène narrative en 6 actes.
-- **Full-Stack Next.js 16 (App Router) & React 19 :** Rendu hybride ultra-rapide avec Server Components et Server Actions.
-- **Gestion de Contenu & Blog :** Système de publication complet avec éditeur TipTap riche, catégories dynamiques, tags et support média.
-- **Authentification Sécurisée :** Intégration Better-Auth avec gestion des rôles (Admin, Éditeur).
-- **Base de Données & ORM :** Prisma ORM avec LibSQL / SQLite optimisé pour le déploiement serverless.
-- **Design System Tailor-Made :** Tailwind CSS v4, typographie Epilogue / Inter / Space Grotesk, icônes Material Symbols et conformité Human Interface / Web design guidelines.
+## Ce que fait le site
 
----
+- **Accueil :** récit au défilement avec GSAP et Lenis (manifeste, histoire, programmes, témoignages).
+- **Blog :** catégories, étiquettes, recherche, pagination, articles mis en avant et compteur de vues.
+- **Administration :** éditeur riche TipTap, brouillons, publication, téléversement d'images.
+- **Comptes :** connexion par e-mail avec Better Auth. L'administration est réservée aux rôles `admin` et `superadmin`.
+- **Contact :** formulaire validé côté serveur, avec champ piège contre les robots. L'envoi par e-mail reste à brancher.
 
-## 🛠️ Stack Technique
+## Stack
 
 | Domaine | Technologies |
 |---|---|
-| **Frontend** | Next.js 16 (Turbopack), React 19, Tailwind CSS v4, Framer Motion, GSAP, Lenis |
-| **Backend & API** | Next.js API Routes, Better-Auth, LibSQL |
-| **Base de Données** | Prisma ORM, SQLite / LibSQL |
-| **Édition de Contenu**| TipTap (Rich Text & Image Embeds) |
-| **Hébergement & CI/CD** | Vercel & GitHub Actions |
+| Interface | Next.js 16 (App Router), React 19, Tailwind CSS 4, GSAP, Lenis, Framer Motion |
+| Contenu | TipTap |
+| Données | Prisma 7, SQLite en local, Turso (libSQL) en ligne |
+| Images | Cloudflare R2, avec repli sur le disque en local |
+| Comptes | Better Auth |
+| Hébergement | Vercel |
 
----
+## Architecture
 
-## 🚀 Démarrage Rapide
+```text
+src/
+  app/              pages (accueil, blog, contact, connexion, admin) et routes API
+  components/       sections de l'accueil, blog, administration
+  services/         règles métier et accès aux données
+  lib/              base de données, authentification, stockage R2
+prisma/             schéma et données de démonstration
+```
 
-### Prérequis
-- Node.js 20+ ou 22+
-- npm ou pnpm
+Les routes API ne parlent jamais à la base directement. Elles gèrent le HTTP (session, paramètres, codes de réponse) et délèguent aux fichiers de `services/`, que les composants serveur appellent aussi. Le détail des points d'entrée est dans [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
 
-### Installation
+## Lancer en local
+
+Prérequis : Node.js 20.19 ou plus récent.
 
 ```bash
-# Cloner le dépôt
 git clone https://github.com/karaag2/site_web_des_fj_niger.git
 cd site_web_des_fj_niger
-
-# Installer les dépendances
 npm install
+```
 
-# Générer le client Prisma
+Créer un fichier `.env` :
+
+```bash
+DATABASE_URL="file:./prisma/dev.db"
+BETTER_AUTH_SECRET=""      # chaîne aléatoire longue
+BETTER_AUTH_URL="http://localhost:3000"
+NEXT_PUBLIC_BETTER_AUTH_URL="http://localhost:3000"
+
+# Facultatif : base Turso
+TURSO_AUTH_TOKEN=""
+
+# Facultatif : stockage des images. Sans ces valeurs, les fichiers vont dans public/uploads
+R2_ACCOUNT_ID=""
+R2_ACCESS_KEY_ID=""
+R2_SECRET_ACCESS_KEY=""
+R2_BUCKET_NAME=""
+R2_PUBLIC_URL=""
+```
+
+Puis :
+
+```bash
 npx prisma generate
-
-# Lancer le serveur de développement
+npx prisma db push
 npm run dev
 ```
 
-L'application est accessible sur `http://localhost:3000`.
+Le site répond sur http://localhost:3000.
 
----
+## Statut
 
-## 📁 Architecture du Projet
-
-```text
-├── prisma/               # Schéma Prisma, migrations et base locale SQLite
-├── public/               # Assets graphiques, images des missions et logos FJ
-├── src/
-│   ├── app/              # Next.js App Router (pages d'accueil, blog, admin, auth, contact)
-│   ├── components/       # Composants UI (Hero, Manifesto, Lookbook, Stories, Nav, Cursor)
-│   ├── lib/              # Connecteurs DB (Prisma/LibSQL), Better-Auth, utilitaires
-│   └── services/         # Services métier (posts, categories, contact)
-└── next.config.ts        # Configuration Next.js & optimisation des images
-```
-
----
-
-## 🌐 Déploiement
-
-Déployé en continu avec **Vercel** et lié au dépôt GitHub [`karaag2/site_web_des_fj_niger`](https://github.com/karaag2/site_web_des_fj_niger).
+En ligne. Cadre de la mission avec l'ONG : [à confirmer].
