@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
 import { PrismaLibSql } from '@prisma/adapter-libsql';
 import { betterAuth } from 'better-auth';
@@ -27,12 +28,17 @@ async function main() {
   let adminId: string;
 
   if (!existingAdmin) {
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+    if (!adminPassword || adminPassword.length < 12) {
+      throw new Error('SEED_ADMIN_PASSWORD doit être défini (12 caractères minimum) pour créer le super admin.');
+    }
+
     // Use better-auth's internal API to create user with hashed password
     const ctx = await auth.api.signUpEmail({
       body: {
         name: 'Super Administrateur',
         email: 'admin@fabricantsdejoie.org',
-        password: 'FJ_SuperAdmin_2024!',
+        password: adminPassword,
       },
     });
     adminId = ctx.user.id;
@@ -43,7 +49,7 @@ async function main() {
       data: { role: 'superadmin' },
     });
 
-    console.log('✅ Super admin created: admin@fabricantsdejoie.org / FJ_SuperAdmin_2024!');
+    console.log('✅ Super admin created');
   } else {
     adminId = existingAdmin.id;
     console.log('ℹ️  Super admin already exists');
@@ -168,7 +174,6 @@ async function main() {
 
   console.log('\n🎉 Database seeded successfully!');
   console.log('📧 Admin login: admin@fabricantsdejoie.org');
-  console.log('🔑 Admin password: FJ_SuperAdmin_2024!');
 }
 
 main()
