@@ -83,4 +83,4 @@ Le site répond sur http://localhost:3000.
 
 ## Statut
 
-En ligne. Cadre de la mission avec l'ONG : [à confirmer].
+En ligne. Site réalisé pour les FJ Niger, en partie bénévole.
