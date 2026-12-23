@@ -24,7 +24,10 @@
 .DS_Store
 *.pem
 /public/uploads
-/dev.db
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # debug
 npm-debug.log*
@@ -34,6 +37,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
